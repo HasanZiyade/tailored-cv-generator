@@ -1,0 +1,131 @@
+\documentclass[(( layout.fontsize )),a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+\usepackage{microtype}
+
+\geometry{left=(( layout.hmargin )), right=(( layout.hmargin )), top=(( layout.vmargin )), bottom=(( layout.vmargin ))}
+
+\definecolor{accent}{RGB}{0, 90, 110}
+
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{nosep, leftmargin=1.1em, topsep=1pt, itemsep=(( layout.item_sep )), parsep=0pt}
+
+\newcommand{\cvsec}[1]{%
+  \vspace{(( layout.sec_space ))}%
+  \noindent{\normalsize\bfseries\color{accent}\MakeUppercase{#1}}%
+  \par\vspace{-5pt}%
+  \noindent{\color{accent}\rule{\textwidth}{0.7pt}}%
+  \color{black}%
+  \par\vspace{1pt}%
+}
+
+\begin{document}
+
+%% HEADER
+\noindent{\large\bfseries\color{accent} (( cv.contact.name | tex ))}\par
+\vspace{1pt}
+(% set sep = namespace(first=True) %)
+\noindent{\small%
+(% if cv.contact.email %)
+(% if not sep.first %) \,$\cdot$\, (% endif %)\href{mailto:(( cv.contact.email ))}{(( cv.contact.email | tex ))}(% set sep.first = False %)
+(% endif %)
+(% if cv.contact.phone %)
+(% if not sep.first %) \,$\cdot$\, (% endif %)(( cv.contact.phone | tex ))(% set sep.first = False %)
+(% endif %)
+(% if s.linkedin and cv.contact.linkedin %)
+(% if not sep.first %) \,$\cdot$\, (% endif %)\href{https://(( cv.contact.linkedin ))}{(( cv.contact.linkedin | tex ))}(% set sep.first = False %)
+(% endif %)
+(% if s.github and cv.contact.github %)
+(% if not sep.first %) \,$\cdot$\, (% endif %)\href{https://(( cv.contact.github ))}{(( cv.contact.github | tex ))}(% set sep.first = False %)
+(% endif %)
+(% if cv.contact.location %)
+(% if not sep.first %) \,$\cdot$\, (% endif %)(( cv.contact.location | tex ))(% set sep.first = False %)
+(% endif %)
+}\par
+
+\vspace{2pt}
+{\color{accent}\rule{\textwidth}{1.2pt}}
+\vspace{(( layout.summary_space ))}
+
+{\small (( cv.summary | tex ))}
+
+\vspace{(( layout.summary_space ))}
+{\color{accent}\rule{\textwidth}{0.4pt}}
+
+%% EDUCATION
+\cvsec{Education}
+(% for edu in cv.education %)
+(% if not loop.first %)
+\vspace{(( layout.edu_space ))}
+(% endif %)
+\noindent\textbf{(( edu.degree | tex ))},\ (( edu.school | tex ))\hfill\textit{\small (( edu.dates | tex ))}\par
+(% endfor %)
+
+(% if s.certifications and cv.certifications %)
+%% CERTIFICATIONS
+\cvsec{Certifications}
+\begin{itemize}
+(% for cert in cv.certifications %)
+  \item (( cert | tex ))
+(% endfor %)
+\end{itemize}
+(% endif %)
+
+%% EXPERIENCE
+\cvsec{Experience}
+(% for exp in cv.experience %)
+(% if not loop.first %)
+\vspace{(( layout.exp_space ))}
+(% endif %)
+\noindent\textbf{(( exp.title | tex ))} \,\textbar\, \textit{(( exp.company | tex ))}\hfill\textit{\small (( exp.dates | tex ))}\par\nopagebreak
+\vspace{-1pt}
+\begin{itemize}
+(% for bullet in exp.bullets %)
+  \item (( bullet | tex ))
+(% endfor %)
+\end{itemize}
+(% endfor %)
+
+(% if s.projects and cv.projects %)
+%% PROJECTS
+\cvsec{Projects}
+(% for proj in cv.projects %)
+(% if not loop.first %)
+\vspace{(( layout.exp_space ))}
+(% endif %)
+\noindent\textbf{(( proj.name | tex ))}(% if proj.tech %) \,\textbar\, \textit{(( proj.tech | tex ))}(% endif %)(% if proj.link %)\hfill{\small\href{https://(( proj.link ))}{(( proj.link | tex ))}}(% endif %)\par\nopagebreak
+\vspace{-1pt}
+\begin{itemize}
+(% for bullet in proj.bullets %)
+  \item (( bullet | tex ))
+(% endfor %)
+\end{itemize}
+(% endfor %)
+(% endif %)
+
+%% SKILLS
+\cvsec{Technical Skills}
+\begin{itemize}
+(% for skill in cv.skills %)
+  \item \textbf{(( skill.category | tex )):} (( skill['items'] | tex ))
+(% endfor %)
+\end{itemize}
+
+(% if s.references_line %)
+\vspace{(( layout.exp_space ))}
+{\small\itshape References available upon request.}
+(% endif %)
+
+%% Page fill measurement — parsed by server to auto-fit layout
+\typeout{CVFill:\the\pagetotal/\the\pagegoal}
+
+\end{document}

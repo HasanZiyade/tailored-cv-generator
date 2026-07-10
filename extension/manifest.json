@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "CV Tailor",
+  "version": "1.0",
+  "description": "Tailor your CV from HiringCafe saved jobs",
+  "permissions": ["activeTab", "scripting", "tabs", "storage", "alarms", "sidePanel", "clipboardWrite"],
+  "host_permissions": [
+    "https://hiring.cafe/*",
+    "https://www.linkedin.com/*",
+    "https://www.jobbank.gc.ca/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "CV Tailor"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://hiring.cafe/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

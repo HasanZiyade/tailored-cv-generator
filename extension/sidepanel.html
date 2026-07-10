@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Header -->
+    <header>
+      <span class="logo">CV Tailor</span>
+      <span id="server-status" class="dot dot-off" title="Server status"></span>
+    </header>
+
+    <!-- Step 1: Scan -->
+    <section id="step-scan" class="step active">
+      <p class="hint">Go to <strong>hiring.cafe/myhiringcafe/tracker</strong>, scroll to load all jobs on that page, then click below. With <strong>Scan all pages</strong> on, it advances through every page for you; turn it off to scan just the current page and use <strong>Scan Next Page</strong> manually.</p>
+      <label class="scan-option"><input type="checkbox" id="opt-instant-read" checked> Instant read — pull jobs straight from the page, no modals (fast; auto-falls back to opening modals if needed)</label>
+      <label class="scan-option"><input type="checkbox" id="opt-all-pages" checked> Scan all pages automatically (advance through “Next” to the last page)</label>
+      <label class="scan-option"><input type="checkbox" id="opt-pre-match"> Auto-score every job on scan (off = score manually below)</label>
+      <button id="btn-scan" class="btn-primary">Scan Saved Jobs</button>
+      <button id="btn-manual-scan" class="btn-secondary" style="margin-top:6px;">+ Add a job manually</button>
+      <button id="btn-scan-page" class="btn-secondary" style="margin-top:6px;">+ Scan this page (LinkedIn / Job Bank)</button>
+      <p class="hint" style="margin-top:8px;">On another site (LinkedIn, a company page…)? Paste a posting in by hand instead of scanning.</p>
+      <div id="scan-error" class="error hidden"></div>
+    </section>
+
+    <!-- Step 2: Jobs found + options -->
+    <section id="step-jobs" class="step hidden">
+      <div id="modal-warn" class="warn hidden"></div>
+      <div id="job-count" class="job-count"></div>
+      <div class="pool-controls">
+        <label for="pool-sort">Sort:</label>
+        <select id="pool-sort">
+          <option value="scan">Scan order</option>
+          <option value="coverage">Coverage (high→low)</option>
+        </select>
+      </div>
+      <div class="pool-filters">
+        <input type="number" id="filter-score-min" class="filter-num" placeholder="min%" min="0" max="100">
+        <input type="number" id="filter-score-max" class="filter-num" placeholder="max%" min="0" max="100">
+        <input type="text" id="filter-location" class="filter-text" placeholder="location">
+        <input type="text" id="filter-keyword" class="filter-text" placeholder="keyword">
+        <label class="select-all-lbl"><input type="checkbox" id="select-all"> all</label>
+      </div>
+      <div class="score-actions">
+        <button id="btn-score-all" class="btn-secondary">Score all</button>
+        <button id="btn-score-selected" class="btn-secondary">Score selected</button>
+      </div>
+      <div class="batch-actions">
+        <label class="move-dest-lbl" for="move-dest">Move selected:</label>
+        <select id="move-dest" class="move-dest">
+          <option value="" disabled selected>Move selected to…</option>
+        </select>
+      </div>
+      <button id="btn-add-more" class="btn-secondary" style="margin-top:6px;">+ Scan Next Page</button>
+      <button id="btn-manual-jobs" class="btn-secondary" style="margin-top:6px;">+ Add a job manually</button>
+      <button id="btn-scan-page-2" class="btn-secondary" style="margin-top:6px;">+ Scan this page (LinkedIn / Job Bank)</button>
+      <label class="global-comment-lbl">Notes for ALL generations:
+        <textarea id="global-comment" class="comment-box" rows="2" placeholder="e.g. emphasize my data-pipeline work; I&#39;m targeting Gulf-based roles"></textarea>
+      </label>
+      <label class="global-comment-lbl">Max jobs per group — all batches:
+        <input type="number" id="global-max-group" min="1" max="10" placeholder="per-batch" style="width:5em;">
+      </label>
+      <p class="hint" style="margin-top:-4px;">When set, this overrides every batch's own “Max jobs per group”. Leave blank to use each batch's own value.</p>
+      <div id="workspace"></div>
+
+      <button id="btn-generate-all" class="btn-primary">Generate all batches</button>
+      <button id="btn-view-results" class="btn-secondary hidden" style="margin-top:6px;">View generated CVs &rarr;</button>
+      <button id="btn-rescan" class="btn-secondary" style="margin-top:6px;">Scan Again</button>
+      <div id="gen-error" class="error hidden"></div>
+    </section>
+
+    <!-- Step 3: Progress -->
+    <section id="step-progress" class="step hidden">
+      <div class="spinner"></div>
+      <p id="progress-msg">Grouping jobs…</p>
+      <button id="btn-cancel" class="btn-secondary" style="margin-top:14px;">Cancel</button>
+    </section>
+
+    <!-- Step 4: Results -->
+    <section id="step-results" class="step hidden">
+      <p class="hint success">Done! Download your tailored CVs below.</p>
+      <div id="results-list"></div>
+      <div id="cl-error" class="error hidden"></div>
+      <button id="btn-back-to-jobs" class="btn-primary" style="margin-top:8px;">&larr; Back to jobs &amp; options</button>
+      <button id="btn-restart" class="btn-secondary" style="margin-top:6px;">Start over</button>
+    </section>
+
+    <!-- Log panel (always visible at bottom) -->
+    <details id="log-panel">
+      <summary>Activity log</summary>
+      <div id="log-list"></div>
+      <button id="btn-export-data" class="btn-clear-log" title="Download all extension data (jobs, batches, generated CVs) as scan_dump.json">Export data (scan_dump.json)</button>
+      <button id="btn-clear-log" class="btn-clear-log">Clear log</button>
+    </details>
+
+    <!-- Manual job add (shared dialog, opened from scan + jobs pages) -->
+    <dialog id="manual-job-dialog">
+      <form id="manual-job-form">
+        <h3 class="mj-title">Add a job manually</h3>
+        <p id="mj-hint" class="mj-hint hidden"></p>
+        <p id="mj-source-line" class="mj-source-line hidden"></p>
+        <label class="mj-field">Title *
+          <input type="text" id="mj-title" required placeholder="e.g. Data Analyst">
+        </label>
+        <label class="mj-field">Company
+          <input type="text" id="mj-company" placeholder="e.g. Acme Corp">
+        </label>
+        <label class="mj-field">Location
+          <input type="text" id="mj-location" placeholder="e.g. Riyadh, SA (optional)">
+        </label>
+        <label class="mj-field">Job posting / description *
+          <textarea id="mj-desc" rows="8" required placeholder="Paste the full job description here"></textarea>
+        </label>
+        <div id="mj-error" class="error hidden"></div>
+        <div class="mj-actions">
+          <button type="button" id="mj-cancel" class="btn-secondary">Cancel</button>
+          <button type="button" id="mj-add" class="btn-primary">Add job</button>
+        </div>
+      </form>
+    </dialog>
+
+  </div>
+  <script src="page-extractors.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

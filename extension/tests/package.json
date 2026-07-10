@@ -1,0 +1,13 @@
+{
+  "name": "cv-tailor-extension-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Offline jsdom tests for the page extractors.",
+  "scripts": {
+    "build-fixtures": "node build-fixtures.cjs",
+    "test": "node extractors.test.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

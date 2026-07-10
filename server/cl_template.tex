@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\geometry{left=0.65in, right=0.65in, top=0.6in, bottom=0.6in}
+
+\definecolor{accent}{RGB}{0, 90, 110}
+
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+
+\begin{document}
+
+%% HEADER
+\noindent
+\begin{minipage}[t]{0.60\textwidth}
+  {\LARGE\bfseries\color{accent} (( contact.name | tex ))}\\[3pt]
+  {\small (( contact.location | tex )) \,$\cdot$\, (( contact.phone | tex )) \,$\cdot$\, \href{mailto:(( contact.email ))}{(( contact.email | tex ))}}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.36\textwidth}
+  \raggedleft
+(% if s.github and contact.github %)
+  {\small \href{https://(( contact.github ))}{(( contact.github | tex ))}}\\[2pt]
+(% endif %)
+(% if s.linkedin and contact.linkedin %)
+  {\small \href{https://(( contact.linkedin ))}{(( contact.linkedin | tex ))}}
+(% endif %)
+\end{minipage}
+
+\vspace{5pt}
+{\color{accent}\rule{\textwidth}{1.5pt}}
+\vspace{12pt}
+
+(( today ))
+
+\vspace{6pt}
+Dear Hiring Manager,
+
+(% for para in paragraphs %)
+(( para | tex ))
+
+(% endfor %)
+Thank you for your time.
+
+\vspace{16pt}
+Sincerely,
+
+\vspace{24pt}
+(( contact.name | tex ))
+
+\end{document}

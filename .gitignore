@@ -1,0 +1,34 @@
+# Environment
+.env
+
+# Personal CV data — copy examples/MasterCV.template.md to MasterCV.md and fill it in
+MasterCV.md
+
+# Condensed match profile, derived from MasterCV.md (regenerated on first /match)
+MatchProfile.md
+
+# Generated CVs
+Generations/
+
+# A/B model-eval outputs (generated CVs contain personal data; keep the harness, not the runs)
+ab_test/out/
+
+# Python
+__pycache__/
+*.pyc
+
+# Transient session-resume pointer (regenerated per session; not durable state)
+context.md
+
+# Raw extension storage dump + derived audit bundles (personal: contact info, full CV, every job applied to)
+scan_dump.json
+audit_work/
+
+# JS extractor test tooling
+extension/tests/node_modules/
+
+# Raw page snapshots used to derive test fixtures (may contain session/tracking IDs — keep local)
+JobBank.txt
+JobPosting.txt
+LinkedInMore.txt
+LinkedInNo.txt

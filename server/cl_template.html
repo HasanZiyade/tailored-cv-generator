@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size: 11pt;
+    line-height: 1.55;
+    color: #000;
+    background: white;
+    padding: 0.75in 0.75in;
+    width: 210mm;
+    min-height: 297mm;
+  }
+
+  :root { --accent: #005A6E; }
+  a { color: var(--accent); text-decoration: none; }
+
+  .hdr { display: flex; justify-content: space-between; align-items: flex-start; }
+  .hdr-left h1 { font-size: 17pt; font-weight: bold; color: var(--accent); line-height: 1.1; }
+  .hdr-left .contact { font-size: 9pt; margin-top: 3pt; color: #111; }
+  .hdr-right { text-align: right; font-size: 9pt; color: #111; line-height: 1.7; }
+  .hdr-rule { border: none; border-top: 1.5pt solid var(--accent); margin: 4pt 0 28pt; }
+
+  .date { margin-bottom: 18pt; font-size: 11pt; }
+  .greeting { margin-bottom: 14pt; }
+  p { margin-bottom: 12pt; font-size: 11pt; }
+  .sig { margin-top: 28pt; }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-left">
+    <h1>{{ contact.name }}</h1>
+    <div class="contact">
+      {{ contact.location }} &nbsp;·&nbsp; {{ contact.phone }} &nbsp;·&nbsp;
+      <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+    </div>
+  </div>
+  <div class="hdr-right">
+    {% if contact.github %}<div><a href="https://{{ contact.github }}">{{ contact.github }}</a></div>{% endif %}
+    {% if contact.linkedin %}<div><a href="https://{{ contact.linkedin }}">{{ contact.linkedin }}</a></div>{% endif %}
+  </div>
+</div>
+<hr class="hdr-rule">
+
+<div class="date">{{ today }}</div>
+<p class="greeting">Dear Hiring Manager,</p>
+
+{% for para in paragraphs %}
+<p>{{ para }}</p>
+{% endfor %}
+
+<div class="sig">
+  <p>Sincerely,</p>
+  <p>{{ contact.name }}</p>
+</div>
+
+</body>
+</html>

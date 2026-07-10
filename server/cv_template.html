@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size: 10.5pt;
+    line-height: 1.35;
+    color: #000;
+    background: white;
+    padding: 0.60in 0.65in;
+    width: 210mm;
+  }
+
+  :root { --accent: #005A6E; }
+
+  a { color: var(--accent); text-decoration: none; }
+
+  /* ── Header ── */
+  .hdr { display: flex; justify-content: space-between; align-items: flex-start; }
+  .hdr-left h1 { font-size: 17pt; font-weight: bold; color: var(--accent); line-height: 1.1; }
+  .hdr-left .contact { font-size: 9pt; margin-top: 3pt; color: #111; }
+  .hdr-right { text-align: right; font-size: 9pt; color: #111; line-height: 1.7; }
+  .hdr-rule { border: none; border-top: 1.5pt solid var(--accent); margin: 4pt 0 5pt; }
+
+  /* ── Sections ── */
+  .sec {
+    font-size: 11pt;
+    font-weight: bold;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 7pt;
+    padding-bottom: 1.5pt;
+    border-bottom: 0.8pt solid var(--accent);
+  }
+
+  /* ── Entries ── */
+  .entry { margin-top: 4pt; }
+  .entry-hdr { display: flex; justify-content: space-between; align-items: baseline; }
+  .entry-title { font-weight: bold; font-size: 10.5pt; }
+  .entry-dates { font-style: italic; font-size: 9.5pt; white-space: nowrap; margin-left: 8pt; }
+  .entry-sub { font-style: italic; font-size: 9.5pt; margin-top: 1pt; color: #222; }
+
+  ul { margin-top: 3pt; padding-left: 1.15em; }
+  li { margin-bottom: 1.5pt; font-size: 10pt; line-height: 1.35; }
+
+  /* ── Skills ── */
+  .skill { margin-top: 2.5pt; font-size: 10pt; }
+  .skill strong { font-weight: bold; }
+
+  /* ── Summary ── */
+  .summary { margin-top: 4pt; font-size: 10.5pt; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-left">
+    <h1>{{ cv.contact.name }}</h1>
+    <div class="contact">
+      {{ cv.contact.location }} &nbsp;·&nbsp; {{ cv.contact.phone }} &nbsp;·&nbsp;
+      <a href="mailto:{{ cv.contact.email }}">{{ cv.contact.email }}</a>
+    </div>
+  </div>
+  <div class="hdr-right">
+    {% if s.github and cv.contact.github %}
+    <div><a href="https://{{ cv.contact.github }}">{{ cv.contact.github }}</a></div>
+    {% endif %}
+    {% if s.linkedin and cv.contact.linkedin %}
+    <div><a href="https://{{ cv.contact.linkedin }}">{{ cv.contact.linkedin }}</a></div>
+    {% endif %}
+  </div>
+</div>
+<hr class="hdr-rule">
+
+<!-- SUMMARY -->
+<div class="sec">Professional Summary</div>
+<div class="summary">{{ cv.summary }}</div>
+
+<!-- EDUCATION -->
+<div class="sec">Education</div>
+{% for edu in cv.education %}
+<div class="entry">
+  <div class="entry-hdr">
+    <span class="entry-title">{{ edu.degree }}</span>
+    <span class="entry-dates">{{ edu.dates }}</span>
+  </div>
+  <div class="entry-sub">{{ edu.school }}{% if edu.location %}, {{ edu.location }}{% endif %}</div>
+</div>
+{% endfor %}
+
+<!-- CERTIFICATIONS -->
+{% if s.certifications and cv.certifications %}
+<div class="sec">Certifications</div>
+<ul>
+{% for cert in cv.certifications %}
+  <li>{{ cert }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+<!-- EXPERIENCE -->
+<div class="sec">Experience</div>
+{% for exp in cv.experience %}
+<div class="entry" {% if not loop.first %}style="margin-top:5pt;"{% endif %}>
+  <div class="entry-hdr">
+    <span class="entry-title">{{ exp.title }}</span>
+    <span class="entry-dates">{{ exp.dates }}</span>
+  </div>
+  <div class="entry-sub">{{ exp.company }}{% if exp.location %}, {{ exp.location }}{% endif %}</div>
+  <ul>
+    {% for bullet in exp.bullets %}
+    <li>{{ bullet }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}
+
+<!-- SKILLS -->
+<div class="sec">Technical Skills</div>
+{% for skill in cv.skills %}
+<div class="skill"><strong>{{ skill.category }}:</strong> {{ skill.items }}</div>
+{% endfor %}
+
+</body>
+</html>

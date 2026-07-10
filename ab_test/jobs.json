@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Data Scientist (New Grad)",
+    "company": "NorthGrid Analytics",
+    "source": "Manual (A/B fixture)",
+    "description": "We are hiring a new-grad Data Scientist to build and validate data pipelines and ML models. Responsibilities: write Python and SQL to clean, transform, and analyze large datasets; build ETL workflows; develop and evaluate machine learning models; create dashboards and visualizations (Power BI or Tableau); communicate findings to non-technical stakeholders. Requirements: Bachelor's or Master's in Engineering, Computer Science, Statistics, or related; strong Python and SQL; experience with data visualization; exposure to cloud data platforms (Azure, AWS, or GCP). Nice to have: Snowflake, Apache Spark/PySpark, Databricks, experience with Kubernetes, and 2+ years of production data-engineering experience. Must be comfortable working independently and translating technical results into business language."
+  },
+  {
+    "title": "Controls & Automation Engineer (EIT)",
+    "company": "Maple Process Systems",
+    "source": "Manual (A/B fixture)",
+    "description": "Entry-level Controls & Automation Engineer to support industrial automation projects. Responsibilities: develop and troubleshoot PLC programs (Allen-Bradley / Siemens); configure SCADA/HMI systems; integrate field instrumentation over OPC-UA and industrial fieldbuses; support commissioning and root-cause analysis; document control narratives. Requirements: degree in Mechatronics, Electrical, or Control Systems Engineering; understanding of PLC programming and control loops (PID); familiarity with sensors/actuators and electrical schematics; strong troubleshooting and documentation skills. Nice to have: RSLogix 5000 / Studio 5000, Ignition SCADA, hands-on experience with Profibus/Profinet, functional safety (SIL) experience, and 3+ years in a manufacturing plant environment. Must be eligible for EIT registration."
+  },
+  {
+    "title": "Software Test Automation Engineer (Early Career)",
+    "company": "Vellum Software",
+    "source": "Manual (A/B fixture)",
+    "description": "Early-career Software Test Automation Engineer to build and maintain automated test frameworks. Responsibilities: write automated tests in Python; integrate tests into CI/CD pipelines (GitHub Actions or Jenkins); log and triage defects in JIRA; analyze logs and perform root-cause analysis; collaborate in Agile/Scrum teams. Requirements: degree in Computer/Software Engineering or related; solid Python; version control with Git; understanding of software testing concepts and the SDLC; Linux familiarity. Nice to have: experience with Selenium, Playwright, or Robot Framework; C/C++; performance testing (JMeter); experience testing embedded or automotive software (CAN bus); and prior internship in a software QA team."
+  }
+]

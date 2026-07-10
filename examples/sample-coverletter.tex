@@ -1,0 +1,63 @@
+% ─────────────────────────────────────────────────────────────────────────────
+% SAMPLE OUTPUT — fictional data.
+% Example of the cover-letter layout. The live server renders letters from
+% server/cl_template.tex; this file is illustrative only.
+% ─────────────────────────────────────────────────────────────────────────────
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\geometry{left=0.65in, right=0.65in, top=0.6in, bottom=0.6in}
+
+\definecolor{accent}{RGB}{0, 90, 110}
+
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+
+\begin{document}
+
+% ── HEADER (matches CV) ──────────────────────────────────────────────────────
+\noindent
+\begin{minipage}[t]{0.60\textwidth}
+  {\LARGE\bfseries\color{accent} Jane Doe}\\[3pt]
+  {\small Anytown, ON \,$\cdot$\, (555) 010-0100 \,$\cdot$\, jane.doe@example.com}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.36\textwidth}
+  \raggedleft
+  {\small \href{https://github.com/janedoe}{github.com/janedoe}}\\[2pt]
+  {\small \href{https://www.linkedin.com/in/jane-doe/}{linkedin.com/in/jane-doe}}
+\end{minipage}
+
+\vspace{5pt}
+{\color{accent}\rule{\textwidth}{1.5pt}}
+\vspace{12pt}
+
+% ── LETTER BODY ──────────────────────────────────────────────────────────────
+\today
+
+\vspace{6pt}
+Dear Hiring Team,
+
+I am applying for the Data Engineer role. I am a recent Computer Science graduate with hands-on experience building automated data pipelines and integrating external APIs into multi-step workflows --- the core of what this position involves.
+
+As a data engineering intern, I built Python ETL jobs that pulled records from a REST API, validated and reshaped them, and loaded the results into a warehouse table used by downstream reporting. I wrote parameterized SQL for weekly dashboards and added checks that caught schema and range problems before they reached production. My research work adds a second layer: I scripted an automated experiment loop that collected data, cleaned it, and fed the result into an optimization model before the next run.
+
+I work independently, pick up new tools quickly, and would welcome the opportunity to contribute.
+
+Thank you for your time.
+
+\vspace{16pt}
+Sincerely,
+
+\vspace{24pt}
+Jane Doe
+
+\end{document}
